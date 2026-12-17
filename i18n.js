@@ -78,7 +78,7 @@
       button.setAttribute('aria-pressed', String(active));
     });
     document.querySelectorAll('[data-cv-link]').forEach(link => link.href = 'cv.html?lang=' + language);
-    document.querySelectorAll('[data-portfolio-link]').forEach(link => link.href = 'index.html?lang=' + language + (link.dataset.project ? '#' + link.dataset.project : '#home'));
+    document.querySelectorAll('[data-portfolio-link]').forEach(link => link.href = (document.body.dataset.portfolioBase || 'index.html') + '?lang=' + language + (link.dataset.project ? '#' + link.dataset.project : '#home'));
     if(persist) {try {localStorage.setItem(storageKey, language);} catch {}}
     // Explicit language URLs must remain reload-safe after changing language.
     if(new URLSearchParams(location.search).has('lang')) {try {const url = new URL(location.href); url.searchParams.set('lang',language); history.replaceState(null,'',url);} catch {}}

@@ -1,0 +1,88 @@
+/* Warm studio palette shared by the portfolio and its printable CV.
+   Paper / walnut ink / burnt sienna. Semantic chart colors stay distinct. */
+:root{
+  --bg:#faf3e7;--paper:#fffcf7;--ink:#3e2c25;--muted:#746157;
+  --line:#ddc9b4;--soft:#f2e1cf;--accent:#9e4d34;--accent-hover:#843d29;
+  --green:var(--accent);--orange:#a26538;--focus:#87482d;
+  --surface-tint:#f3e4d3;--surface-hover:#f8ecdf;--border-strong:#ad8b6d;
+}
+@supports(color:oklch(50% .1 40)){
+  :root{
+    --bg:oklch(96.6% .018 80.7);--paper:oklch(99% .008 78);
+    --ink:oklch(30.9% .029 43.8);--muted:oklch(51.2% .03 48.8);
+    --accent:oklch(48.6% .112 39.8);--accent-hover:oklch(42.6% .103 39.8);
+  }
+}
+body{background:var(--bg);color:var(--ink)}
+::selection{background:#ebc8ab;color:#40291f}
+:focus-visible{outline-color:var(--focus)}
+.header{background:rgba(250,243,231,.96);border-color:var(--line)}
+.profile{background:var(--surface-tint);border-color:var(--line);border-top-color:var(--accent)}
+.primary,.print-button{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.primary:hover,.print-button:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.step{border-top-color:#bc9979}
+.article p,.article li{color:#5d493c}
+.library-teaser,.library-sidebar,.game-tile,.search-wrap,.library-tools select,.journey-buttons button,.diagram-close{background:var(--paper)}
+.game-icon,.about-photo,.masthead-art img.project-cover{border-color:var(--line);background:var(--surface-tint)}
+.game-icon.is-cover{background:#574032}.game-icon{box-shadow:0 3px 7px #5b35200c}
+.game-tile:hover,.genre-filter:hover{background:var(--surface-hover)}
+.takeaway,.letter-hero,.case-tabs button[aria-selected=true],.pending-game-image{background:var(--soft)}
+.merge-node{border-color:var(--border-strong)}
+.track,.bar-track{background:#eadbca}
+.bar-fill.good{background:#6d805b}.bar-fill.bad{background:#a65338}
+.data-trio .positive{color:#466144}.data-trio .negative{color:#a14332}
+.case-tabs{background:rgba(250,243,231,.98)}
+.language-switch{background:#f3e5d5;border-color:var(--line)}
+.language-switch button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+.language-switch button:hover:not([aria-pressed=true]){background:#e8d1ba}
+.genre-filter:active,.case-tabs button:active{background:#ebd3bc}
+.diagram-toolbar{background:#f5e8d8}.diagram-tools button:hover{background:#ead3bb;border-color:#c4a385}
+.vector-figure{background:var(--paper)!important}.vector-figure figcaption{background:#faf0e3}
+.diagram-modal{box-shadow:0 30px 100px #4a281c40}
+.diagram-modal::backdrop{background:#36241edb}
+.diagram-node:hover rect{stroke:var(--accent);fill:#efd8c3}
+.image-viewer{background:#30221d}.image-viewer::backdrop{background:#2e1c15e8}
+.viewerbar button,.viewerbar a{background:#533e32;border-color:#a58a73;color:#fff9ee}
+.visual.cube .num{background:#3f2d24dc}
+.toast{background:var(--ink);box-shadow:0 8px 30px #6c402222}
+.skip:focus{background:var(--paper)}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover,.smallbutton:hover,.filter:hover{border-color:var(--border-strong)}
+  .project:hover{border-color:#b68e70;box-shadow:0 12px 30px #70482e10}
+  .library-teaser:hover{box-shadow:0 8px 28px #70482e0e}
+  .game-tile:hover{border-color:#bb9b7c;background:#fff6eb}
+  .diagram-node:hover rect{stroke:var(--accent);fill:#efd8c3}
+}
+/* The CV uses the same ink and sienna, on a lighter sheet for printing. */
+body.cv-page{background:#eaddcd}
+.cv-sheet{background:#fffcf7;border-top-color:var(--accent);box-shadow:0 10px 60px #68402b14}
+.cv-sheet h1,.cv-sheet h2,.portfolio-back{color:var(--accent)}
+.cv-sheet .cv-contact{color:var(--muted)}
+.cv-sheet .cv-contact a,.cv-sheet .cv-skills dt{color:var(--ink)}
+.cv-sheet .cv-contact span[aria-hidden]{color:#ab8a72}
+.cv-sheet .cv-avatar{border-color:var(--line);background:#f3e5d6}
+.cv-sheet .objective p,.cv-sheet .cv-project li{color:#5a4437}
+.cv-sheet .education p,.cv-sheet .cv-skills dd{color:#6c5545}
+.cv-sheet .education .gpa{color:#82452f;background:#f1dfc9}
+.cv-sheet .project-link a{color:var(--accent)}
+.cv-sheet .cv-project li::marker{color:#a87550}
+.cv-sheet .project-meta{color:var(--muted)}
+@media print{
+  body.cv-page{background:#fff!important}
+  .cv-sheet{background:#fffcf7!important;box-shadow:none}
+  .cv-sheet a{color:inherit}
+}
+/* Clearer input boundaries against the soft paper background. */
+.search-wrap,.library-tools select{border-color:#9d7a5b}
+@media(min-width:651px){
+  .cv-sheet .cv-project li{font-size:11px;line-height:1.65}
+  .cv-sheet .objective p{font-size:11px;line-height:1.75}
+  .cv-sheet .cv-skills dd{font-size:10px;line-height:1.85}
+  .cv-sheet .project-tools,.cv-sheet .project-link{font-size:9.5px}
+}
+@media print{
+  .cv-sheet .cv-project li{font-size:11px;line-height:1.65}
+  .cv-sheet .objective p{font-size:11px;line-height:1.75}
+  .cv-sheet .cv-skills dd{font-size:10px;line-height:1.85}
+  .cv-sheet .project-tools,.cv-sheet .project-link{font-size:9.5px}
+}
