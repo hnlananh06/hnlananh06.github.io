@@ -1,0 +1,19 @@
+(()=>{
+'use strict';
+const data=window.GAME_LIBRARY, games=data.games, genres=[...new Set([...data.genres,...games.map(g=>g.genre)])].filter(k=>games.some(g=>g.genre===k));
+const $=id=>document.getElementById(id), make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+const count=games.length, studies=games.filter(g=>g.caseStudy).length;for(const [id,v] of Object.entries({'home-game-count':count,'home-genre-count':genres.length,'library-total':count,'library-genres':genres.length,'library-studies':studies}))$(id).textContent=v;
+const icon=(g)=>{if(!g.icon)return make('div','game-icon placeholder',g.title.split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase());const im=make('img','game-icon'+(g.imageKind==='cover'?' is-cover':''));im.src=g.icon;im.alt='';im.loading='lazy';im.onerror=()=>im.replaceWith(make('div','game-icon placeholder',g.title.slice(0,2).toUpperCase()));return im;};
+const teaser=$('game-preview-icons');games.filter(g=>g.icon&&g.imageKind!=='cover').slice(0,12).forEach(g=>{const im=make('img');im.src=g.icon;im.alt='';im.loading='lazy';teaser.append(im)});
+let current='All';const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+function render(){let q=norm($('game-search').value.trim()),only=$('studies-only').checked,az=$('library-sort').value==='az';let found=games.filter(g=>(current==='All'||g.genre===current)&&(!only||g.caseStudy)&&(!q||norm([g.title,g.genre,...(g.subgenres||[]),...(g.aliases||[]),...(g.tags||[])].join(' ')).includes(q)));$('library-result').textContent=`${found.length} / ${count} game`;$('reset-library').hidden=current==='All'&&!q&&!only&&!az;
+ $('genre-filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.genre===current)));
+ const target=$('library-results');target.replaceChildren();if(!found.length){target.append(make('div','game-empty','Không tìm thấy game phù hợp. Hãy thử từ khóa hoặc thể loại khác.'));return;}
+ function tile(g){const el=make('article','game-tile');el.append(icon(g));let body=make('div','game-info');body.append(make('h3','',g.title),make('p','',g.subgenres.join(' · ')));if(az)body.append(make('p','',g.genre));if(g.tags?.length){const t=make('div','game-tags');g.tags.forEach(x=>t.append(make('span','',x)));body.append(t);}if(g.caseStudy){const a=make('a','game-case-link','Đọc case study ↗');a.href='#'+g.caseStudy;body.append(a);}el.append(body);return el;}
+ function group(label,list){if(!list.length)return;let group=make('section','game-group'),h=make('h2','',label+' ');h.append(make('small','',`${list.length} game`));group.append(h);let grid=make('div','game-list-grid');list.forEach(g=>grid.append(tile(g)));group.append(grid);target.append(group);}
+ if(az)group('Danh sách A–Z',[...found].sort((a,b)=>a.title.localeCompare(b.title,'vi')));else genres.forEach(g=>group(g,found.filter(x=>x.genre===g)));
+}
+for(const g of ['All',...genres]){const b=make('button','genre-filter');b.type='button';b.dataset.genre=g;b.append(make('span','',g==='All'?'Tất cả game':g),make('span','',g==='All'?count:games.filter(x=>x.genre===g).length));b.onclick=()=>{current=g;render()};$('genre-filters').append(b)}
+$('game-search').oninput=render;$('library-sort').onchange=render;$('studies-only').onchange=render;$('reset-library').onclick=()=>{current='All';$('game-search').value='';$('library-sort').value='group';$('studies-only').checked=false;render()};render();
+const header=document.querySelector('.header');const resize=()=>document.documentElement.style.setProperty('--header-height',header.offsetHeight+'px');resize();window.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(header);
+})();
